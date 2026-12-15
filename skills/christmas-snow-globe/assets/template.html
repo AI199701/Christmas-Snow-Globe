@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-phase="cover">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04251c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; media-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>一封圣诞来信</title>
+  <link rel="icon" href="data:,">
+  <style>{{CSS}}</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="a-note" viewBox="0 0 24 24"><path d="M8.2 17.8V5.7L20 3v12.6M8.2 9 20 6.2"/><ellipse cx="5.3" cy="18.4" rx="3" ry="2.25" transform="rotate(-20 5.3 18.4)"/><ellipse cx="17" cy="16" rx="3" ry="2.25" transform="rotate(-20 17 16)"/></symbol>
+    <symbol id="a-mute" viewBox="0 0 24 24"><path d="M3 3l18 18M8 17.5V12m1-6.5L20 3v12M13 8l7-1.6"/><ellipse cx="5" cy="18.4" rx="3" ry="2.25" transform="rotate(-20 5 18.4)"/></symbol>
+    <symbol id="a-repeat" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a8.6 8.6 0 1 1 .9 7"/></symbol>
+    <symbol id="a-pause" viewBox="0 0 24 24"><path d="M8 5v14m8 0V5" stroke-width="3"/></symbol>
+    <symbol id="a-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z"/></symbol>
+    <symbol id="a-skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+    <symbol id="a-snow" viewBox="0 0 24 24">
+      <path id="flake-ray" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#flake-ray" transform="rotate(60 12 12)"/><use href="#flake-ray" transform="rotate(120 12 12)"/>
+    </symbol>
+    <symbol id="a-front" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4q0 1 1 1h4m8 0h4q1 0 1-1v-4"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".85" fill="currentColor"/></symbol>
+    <symbol id="a-spin" viewBox="0 0 24 24"><path d="M7 8c-3 1-5 2-5 4 0 2.6 4.5 4.6 10 4.6S22 14.6 22 12c0-1.7-2.2-3.3-5.3-4.1m2-2.4-3 2.4 2.1 3.1M12 3v8M12 21v-2"/></symbol>
+    <symbol id="a-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="a-prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="a-next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="a-tree" viewBox="0 0 32 32"><path d="m16 6-7 8h3l-6 6h4L4 26h24l-6-6h4l-6-6h3zM16 26v4m-3 0h6"/><path d="M16 0 17 2.2l2.5.3-1.8 1.7.5 2.2L16 5.3l-2.1 1.1.3-2.3-1.7-1.6 2.4-.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="a-star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0q1.9 14 4 16 2 2 16 4-14 2-16 4-2 2-4 16-2-14-4-16-2-2-16-4 14-2 16-4Q18 14 20 0"/></symbol>
+    <symbol id="sprig" viewBox="0 0 110 28" fill="none" stroke="currentColor" stroke-width=".9">
+      <path d="M1 19Q50 7 107 19M70 14Q84 10 94 2M55 14q17 4 24 11M35 14 52 7M79 15l19 5"/>
+      <g fill="currentColor" stroke="none">
+        <path d="M73 13q4-9 13-10-4 8-13 10M80 10q8-3 15-1-7 4-15 1M56 14q4-8 13-10-4 7-13 10M59 15q6 9 14 11-2-5-14-11M29 15q10-8 16-9-6 9-16 9M44 14q9 7 17 6-8-6-17-6M83 16q9 8 18 8-4-4-18-8M12 17q5-6 16-7-6 5-16 7"/>
+        <circle cx="54" cy="6" r="2"/><circle cx="79" cy="23" r="1.5"/><circle cx="99" cy="5" r="2.2"/><circle cx="98" cy="12" r="1.4"/><circle cx="24" cy="19.5" r="1.6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div class="scenery" aria-hidden="true">
+  <div class="cloth"></div><div class="aura"></div><canvas id="lights"></canvas>
+</div>
+<header class="mast">
+  <button class="quiet" id="replay" hidden><svg class="i" aria-hidden="true"><use href="#a-repeat"/></svg>重播</button>
+  <button class="quiet" id="music" aria-pressed="true" aria-label="关闭音乐">
+    <svg class="i" aria-hidden="true"><use href="#a-note"/></svg><span>音乐</span>
+    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</header>
+<main>
+  <section id="cover" aria-labelledby="title">
+    <div class="invitation">
+      <div class="heading">
+        <div class="date" aria-hidden="true"><svg><use href="#sprig"/></svg><span><b class="year"></b> . 12 . 25</span><svg><use href="#sprig"/></svg></div>
+        <h1 id="title">一封圣诞来信</h1>
+      </div>
+      <div class="mail" aria-hidden="true">
+        <div class="mail-body">
+          <div class="lining"></div>
+          <div class="insert"><svg class="i"><use href="#a-tree"/></svg><span>圣诞快乐</span></div>
+          <div class="pocket"></div><div class="seal-shine"></div>
+          <div class="flap">
+            <div class="flap-out">
+              <div class="address"><span class="name"></span><em>亲启</em></div>
+ 
+            </div>
+            <div class="flap-in"></div>
+          </div>
+        </div>
+        <div class="burst"></div>
+      </div>
+      <div class="open-space">
+        <button id="open">
+          <svg class="i" aria-hidden="true"><use href="#a-tree"/></svg>
+          <span>打开你的圣诞树</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <div id="cinema" aria-hidden="true" hidden>
+    <div id="film"><canvas id="spiral" width="650" height="910"></canvas><video muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture></video></div>
+  </div>
+  <div class="transport" role="group" aria-label="开卡动画" hidden>
+    <button class="quiet" id="pause"><svg class="i" aria-hidden="true"><use href="#a-pause"/></svg><span>暂停</span></button>
+    <button class="quiet" id="skip">跳过<svg class="i" aria-hidden="true"><use href="#a-skip"/></svg></button>
+  </div>
+  <section id="inside" aria-label="圣诞水晶球与来信" inert aria-hidden="true">
+    <div class="layout">
+      <div class="globe-block">
+        <div class="stage">
+          <div class="pedestal-shadow"></div>
+          <canvas id="globe" aria-hidden="true"></canvas>
+          <div id="touch" role="application" aria-label="圣诞水晶球。方向键旋转，加减键缩放，空格键回正。可在信纸上打开每张照片。" tabindex="0"></div>
+          <div id="loading" class="exception" role="status" hidden>正在点亮圣诞树…<span lang="en">Loading the Christmas tree…</span></div>
+          <div id="webgl-error" class="exception" role="alert" hidden>
+            <svg class="i" aria-hidden="true"><use href="#a-tree"/></svg>
+            <p>水晶球需要 WebGL 2。请开启硬件加速或换用新版浏览器。仍可在信纸上查看照片。</p>
+            <span lang="en">WebGL 2 is unavailable. Enable hardware acceleration or try a recent browser. Photos are still available.</span>
+            <button id="retry" class="quiet">重新加载</button>
+          </div>
+        </div>
+        <div class="actions" role="group" aria-label="水晶球操作">
+          <button id="spin" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#a-spin"/></svg>自动旋转</button>
+          <button id="front"><svg class="i" aria-hidden="true"><use href="#a-front"/></svg>前视图</button>
+          <button id="snow"><svg class="i" aria-hidden="true"><use href="#a-snow"/></svg>让雪飘落</button>
+        </div>
+        <p id="hints"><span class="desktop-tip">拖动旋转　·　滚轮缩放</span><span class="mobile-tip">单指旋转　·　双指缩放</span>　·　轻点挂件看照片</p>
+      </div>
+      <div class="letter-wrap">
+        <article class="letter" aria-label="圣诞祝福信">
+          <div class="letter-to"><i lang="en">To</i> <span class="name"></span></div>
+          <svg class="postmark" viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor">
+            <path d="M5 32C26 14 45 47 68 29M3 42C24 24 43 57 65 40M2 53C24 35 45 67 65 50M2 64C24 46 45 78 69 61" stroke-width="1.3"/>
+            <circle cx="108" cy="50" r="44" stroke-width="2"/><circle cx="108" cy="50" r="39" stroke-width="1.2" stroke-dasharray="1.8 2.5"/>
+            <use href="#a-tree" x="91" y="15" width="34" height="34" stroke-width="1.7"/>
+            <path d="M75 53h66M81 70h54" stroke-width="1.2"/>
+            <text x="108" y="66" font-family="Georgia,serif" text-anchor="middle" font-size="12" fill="currentColor" stroke="none" class="stamp-date"></text>
+            <use href="#a-star" x="103" y="73" width="10" height="10"/><use href="#a-star" x="79" y="32" width="8" height="8"/><use href="#a-star" x="129" y="28" width="8" height="8"/>
+          </svg>
+          <h2 lang="en">Merry Christmas!</h2>
+          <div class="note"></div>
+          <div class="divider" aria-hidden="true"><svg><use href="#a-star"/></svg></div>
+          <p class="wish"></p>
+          <div id="thumbnails" role="group" aria-label="四张节日图片"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<audio id="song" preload="none" loop></audio>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="album" aria-label="照片查看器" aria-describedby="photo-title">
+  <div class="viewer">
+    <button class="round" id="close" aria-label="关闭照片"><svg class="i" aria-hidden="true"><use href="#a-close"/></svg></button>
+    <div class="frame-zone">
+      <div class="light-well"></div><div class="mount"></div>
+      <div class="waiting" role="status" hidden>正在展开照片…<span lang="en">Loading photo…</span></div>
+    </div>
+    <button class="round" id="prev" aria-label="上一张"><svg class="i" aria-hidden="true"><use href="#a-prev"/></svg></button>
+    <button class="round" id="next" aria-label="下一张"><svg class="i" aria-hidden="true"><use href="#a-next"/></svg></button>
+    <div class="caption" aria-live="polite" aria-atomic="true"><h2 id="photo-title"></h2><p id="count"></p></div>
+  </div>
+</dialog>
+<noscript>请启用 JavaScript 后打开圣诞贺卡。<span lang="en">Please enable JavaScript to load this card.</span></noscript>
+<script>{{THREE}}</script>
+<script>{{SCRIPT}}</script>
+<!--
+{{LICENSES}}
+-->
+</body>
+</html>

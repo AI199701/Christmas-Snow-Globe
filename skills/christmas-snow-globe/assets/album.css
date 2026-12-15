@@ -1,0 +1,61 @@
+#album{
+  position:fixed;inset:0;overflow:hidden;background:#00130f8f;color:#ffe9bb;
+  width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;
+  --edge:max(18px,3.5vmin);--navH:clamp(80px,12vh,120px);touch-action:none;user-select:none;
+}
+#album::backdrop{background:#00140fd6;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.viewer{height:100%;width:100%;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.frame-zone{position:absolute;top:6%;bottom:var(--navH);width:min(calc(100% - 210px),1150px);display:grid;place-items:center}
+.round{position:absolute;background:#17392dbd;border-color:#eed19d9c;width:50px;height:50px;padding:0;z-index:5;color:#ffebb9}
+.round .i{width:23px;height:23px}
+#close{top:max(var(--edge),env(safe-area-inset-top));right:max(var(--edge),env(safe-area-inset-right));width:44px;height:44px}
+#prev,#next{top:calc(50% - 24px)}
+#prev{left:max(var(--edge),env(safe-area-inset-left))}
+#next{right:max(var(--edge),env(safe-area-inset-right))}
+.mount{position:absolute;inset:0;perspective:1600px;display:grid;place-items:center}
+.flip-card{
+  visibility:hidden;opacity:0;transform:rotateY(var(--start)) scale(.52);
+  transform-style:preserve-3d;position:relative;transform-origin:center;
+}
+.photo-front,.photo-back{
+  display:grid;position:absolute;inset:0;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:4px;box-shadow:0 17px 62px #0009,0 0 22px #efc06137,inset 0 0 0 1px #ffefcd;
+  padding:var(--inset);
+}
+.photo-front{visibility:hidden;transform:translateZ(1px);background:linear-gradient(131deg,#d8ae63,#fff6dc 25%,#eac27f 55%,#fff1c4 89%,#b98b41)}
+.photo-front:after,.photo-back:after{content:'';position:absolute;inset:4px;box-shadow:inset 0 0 0 1px #986520a8;pointer-events:none}
+.photo-front img{display:block;position:absolute;inset:var(--inset);width:calc(100% - var(--inset) * 2);height:calc(100% - var(--inset) * 2);object-fit:contain}
+.photo-back{transform:rotateY(180deg) translateZ(1px);background:radial-gradient(ellipse,#18553d,#04291f);display:flex;gap:1em;flex-direction:column;justify-content:center}
+.photo-back:after{box-shadow:inset 0 0 0 1px #f0c879bb,inset 0 0 0 5px #14392d,inset 0 0 0 6px #f0c87999}
+.photo-back .tree-mark{width:30%;height:30%;stroke-width:.5;color:#e2b870}
+.photo-back div{width:42%;display:flex;align-items:center;gap:5%}
+.photo-back div svg{width:40%;height:auto;aspect-ratio:110/28}
+.photo-back div svg:nth-child(2){width:10%;aspect-ratio:1}
+.photo-back div svg:nth-child(3){transform:scaleX(-1)}
+.photo-back span{font-size:clamp(15px,3vmin,27px);letter-spacing:.12em}
+.flip-card.armed{visibility:visible;opacity:1}
+.flip-card.still,.flip-card.still .photo-front{opacity:1;visibility:visible}
+.flip-card.still{transform:none;transform-style:flat}
+.flip-card.still .photo-back{display:none}
+.light-well{position:absolute;inset:-14%;background:radial-gradient(ellipse closest-side,#fff4c0,#ffc048a8 29%,#ef9e3448 53%,transparent 91%);pointer-events:none;opacity:0}
+.light-well i{display:block;position:absolute;top:50%;left:50%;aspect-ratio:1;background:#fff2ae;opacity:0;clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%)}
+.waiting{position:absolute;max-width:86%;text-align:center;letter-spacing:.06em}
+.caption{position:absolute;bottom:0;height:var(--navH);display:flex;align-items:center;justify-content:center;gap:.36em;flex-direction:column;text-align:center}
+.caption h2{font:400 clamp(15px,2vmin,21px) var(--serif);letter-spacing:.12em}
+#count{font:400 16px Figures,Georgia,serif;color:#dab979;letter-spacing:.14em;white-space:pre}
+@media(max-width:680px) and (orientation:portrait){
+  #album{--navH:max(100px,calc(env(safe-area-inset-bottom) + 81px))}
+  .frame-zone{width:calc(100% - 28px);top:max(76px,calc(env(safe-area-inset-top) + 56px));bottom:var(--navH)}
+  #prev,#next{top:auto;bottom:max(24px,env(safe-area-inset-bottom));width:44px;height:44px}
+  .caption{width:calc(100% - 130px);height:94px;bottom:max(0px,calc(env(safe-area-inset-bottom) - 24px))}
+  .caption h2{font-size:14px;letter-spacing:.025em}
+}
+@media(max-height:535px) and (orientation:landscape){
+  #album{--navH:55px}
+  .frame-zone{width:calc(100% - 146px);top:3%}
+  .caption{gap:1em;flex-direction:row}
+  .round{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

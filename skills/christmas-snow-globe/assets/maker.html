@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>圣诞来信 · 本地贺卡工坊</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#28443a;background:#042720;--ink:#103f33;--gold:#e6c58a;--line:#b6945f;--paper:#fff9ea}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 47% 5%,#1b5340,transparent 59%),radial-gradient(circle at 4% 20%,#c99c5717,transparent 30%);padding:clamp(18px,5vw,54px) 14px}
+main{max-width:870px;margin:auto}
+header{text-align:center;color:#f8edcf}
+h1,h2,legend,.serif{font-family:STSong,"Songti SC",SimSun,serif;font-weight:500}
+h1{font-size:clamp(1.7rem,6vw,2.8rem);margin:0;letter-spacing:.08em}
+p{margin:.4em 0 1.2em}
+header p{font-size:.94rem;margin:.6em auto 1.6em;max-width:34em;text-wrap:balance}
+.mark{margin:auto;display:block;width:160px;color:#e7c282}
+form{box-shadow:0 20px 60px #001b1788;background:linear-gradient(118deg,#f3e7cd,transparent 24%,transparent 72%,#e4cfaa50),var(--paper);padding:clamp(19px,4.5vw,42px);outline:1px solid #b49255;outline-offset:-8px;border-radius:7px;overflow:hidden}
+fieldset{border:0;padding:0;margin:0 0 1.25rem;min-width:0}
+legend{letter-spacing:.04em;padding:0;color:var(--ink);font-size:1.28rem}
+legend b{font:italic 1.12rem Georgia,serif;color:#98562f;padding-right:.5em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.grid>*{min-width:0}
+.grid .span{grid-column:1/-1}
+small,.hint{font-size:.83rem;line-height:1.5;color:#646444}
+.hint{margin:5px 0 10px}
+label{display:block;font-size:.9rem}
+input,button{font:inherit}
+input{display:block;margin:4px 0 0;width:100%;min-width:0;color:var(--ink);padding:9px 11px;border:1px solid #bda47e;border-radius:.45em;background:#fffdf6}
+button{cursor:pointer;min-height:44px;padding:8px 19px;color:var(--ink);background:#fcf5e4;border:1px solid #b69861;border-radius:2em}
+button:hover,.tile:hover{border-color:#86532a;box-shadow:0 4px 15px #87542120}
+button:focus-visible,input:focus-visible,.tile:focus-within{outline:3px solid #bd652c;outline-offset:3px}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px)}
+.tile{display:block;position:relative;padding:5px;background:#fffdf4;border:1px solid #d0b480;box-shadow:0 5px 12px #7d5a2215;border-radius:4px;text-align:center;cursor:pointer}
+.tile input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;margin:0}
+.tile img{display:block;aspect-ratio:6/5;width:100%;height:auto;object-fit:cover;border-radius:2px;background:#164938}
+.tile span{display:block;margin-top:6px}
+.remove{display:block;border:0;border-radius:3px;background:transparent;color:#86532a;font-size:.8rem;margin:auto;padding:4px 6px;min-height:34px}
+[hidden]{display:none!important}
+input[type=file]{padding:5px;font-size:.81rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input::file-selector-button{background:#ece2c6;border:0;border-radius:4px;padding:8px;color:#264433;cursor:pointer;margin-right:7px}
+.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding-top:1.1em;border-top:1px solid #dbc8a6}
+.primary{background:var(--ink);color:#ffedc2;font-size:1.02rem;padding:10px 32px}
+button:disabled{opacity:.55;cursor:wait}
+#status{overflow-wrap:anywhere;margin:1em 0 0;text-align:center;font-size:.87rem}
+#status[data-error=true]{color:#963506}
+footer{color:#ddccac;text-align:center;font-size:.83rem;max-width:50em;margin:1.3em auto}
+@media(max-width:580px){.grid,.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}.primary{flex-basis:100%}form{padding:23px 20px}.controls{gap:6px}input{font-size:16px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.controls button{padding:9px 14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="mark" viewBox="0 0 160 40" aria-hidden="true"><path d="M7 20H58M102 20H153" fill="none" stroke="currentColor" opacity=".6"/><path fill="currentColor" d="M80 0q1 19 17 20-16 1-17 20-1-19-17-20Q79 19 80 0M54 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM106 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+<h1>给冬天写一封信</h1>
+<p>换上自己的文字和四张照片，做一个会下雪的水晶球。所有内容都在这台设备上处理，无需联网。</p>
+</header>
+<form id="form" autocomplete="off" novalidate>
+<fieldset>
+<legend><b>01</b>落笔写下祝福</legend>
+<div class="grid">
+<label>称呼<input id="recipient" type="text" required maxlength="10" spellcheck="false"></label>
+<label>年份<input id="year" type="text" required maxlength="4" inputmode="numeric"></label>
+<label class="wide">第一行寄语<input id="note1" type="text" maxlength="17" required spellcheck="false"></label>
+<label class="wide">第二行寄语<input id="note2" type="text" maxlength="17" required spellcheck="false"></label>
+<label class="span">祝福语<input id="greeting" type="text" maxlength="52" required spellcheck="false"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend><b>02</b>把回忆挂上树</legend>
+<p class="hint">点图片即可替换，也可以保留插画。支持 JPG、PNG、WebP。相册中会显示完整原图。</p>
+<div id="pics" class="pics"></div>
+</fieldset>
+<fieldset>
+<legend><b>03</b>挑一段声音与开场</legend>
+<p class="hint">可留空，默认使用钟琴与星光动画。视频仅播放约 3 秒并静音。单个文件最多 64 MiB，手机建议使用较小的素材。</p>
+<div class="grid">
+<label class="wide">音乐 · MP3 或 WAV<input id="music" type="file" accept="audio/mpeg,audio/wav,.mp3,.wav"></label>
+<label class="wide">开场 · MP4 视频<input id="opening" type="file" accept="video/mp4,.mp4"></label>
+</div>
+</fieldset>
+<div class="controls">
+<button type="submit" class="primary">保存独立贺卡</button>
+<button type="button" id="try">预览贺卡</button>
+<button type="button" id="restore-sample">恢复示例</button>
+</div>
+<p aria-live="polite" id="status">生成后只需打开一个网页文件。它会完整包含所选素材和原有元数据，请勿上传到公开仓库。</p>
+</form>
+<footer>仅供非商业使用。商用须事先获得权利人单独明确的书面许可。请选用自己有权使用和分享的素材。本工具不会上传或保存表单内容。</footer>
+</main>
+<script>
+'use strict'
+const template=@@LOCAL_TEMPLATE@@
+const $=s=>document.getElementById(s),form=$('form'),pics=$('pics')
+const fields=['recipient','year','note1','note2','greeting']
+const initial=template.sample, text={recipient:initial.recipient,year:initial.year,note1:initial.note[0],note2:initial.note[1],greeting:initial.greeting}
+const media=['photo1','photo2','photo3','photo4','music','opening']
+const objectUrls=new Map()
+const title=['图片一','图片二','图片三','图片四','音乐','开场视频']
+function status(message,error=false){$('status').dataset.error=String(error);$('status').textContent=message}
+function blank(i){
+  if(objectUrls.has(i))URL.revokeObjectURL(objectUrls.get(i))
+  objectUrls.delete(i)
+  $(media[i]).value=''
+  $('thumb'+i).src=initial.photos[i].src
+  $('remove'+i).hidden=true
+}
+function allowed(file,i){
+  if(!file.size||file.size>64*1024*1024)throw Error(title[i]+'为空或超过 64 MiB。')
+  const pattern=i<4?/\.(?:jpg|jpeg|png|webp)$/i:i===4?/\.(?:mp3|wav)$/i:/\.mp4$/i
+  if(!pattern.test(file.name))throw Error(title[i]+'的文件类型不支持，请重新选择。')
+}
+for(let i=0;i<4;i++){
+ const box=document.createElement('div'),label=document.createElement('label'),img=document.createElement('img'),remove=document.createElement('button'),input=document.createElement('input')
+ label.className='tile'
+ img.alt='';img.id='thumb'+i;img.src=initial.photos[i].src
+ input.id=media[i];input.type='file';input.accept='image/jpeg,image/png,image/webp,.webp'
+ input.setAttribute('aria-label','替换第'+(i+1)+'张照片')
+ const caption=document.createElement('span');caption.textContent='更换图片 '+(i+1)
+ label.append(img,caption,input)
+ remove.className='remove';remove.type='button';remove.id='remove'+i;remove.textContent='还原插画';remove.hidden=true
+ remove.setAttribute('aria-label','还原第'+(i+1)+'张插画')
+ remove.addEventListener('click',()=>{blank(i);status('已恢复该位置的示例插画。')})
+ input.addEventListener('change',()=>{
+   const file=input.files[0]
+   if(!file){blank(i);return}
+   try{allowed(file,i)}catch(e){blank(i);status(e.message,true);return}
+   if(objectUrls.has(i))URL.revokeObjectURL(objectUrls.get(i))
+   const url=URL.createObjectURL(file);objectUrls.set(i,url)
+   img.onerror=()=>{if(objectUrls.get(i)===url){img.onerror=null;blank(i);status('这张图片无法打开，请重新选择。',true)}}
+   img.src=url;remove.hidden=false
+   status('已替换第 '+(i+1)+' 张图片。')
+ })
+ box.append(label,remove);pics.append(box)
+}
+function fill(){
+ form.reset()
+ for(const key of fields)$(key).value=text[key]
+ for(let i=0;i<4;i++)blank(i)
+}
+fill()
+$('restore-sample').addEventListener('click',()=>{if(confirm('清空当前文字和所选素材，恢复示例吗？')){fill();status('已恢复全部示例。')}})
+async function read(file,i){
+ allowed(file,i)
+ const view=new Uint8Array(await file.slice(0,32).arrayBuffer())
+ const at=(p,s)=>Array.from(s).every((c,j)=>c.charCodeAt(0)===view[p+j])
+ const format=file.name.split('.').pop().toLowerCase()
+ const jpg=view[0]===255&&view[1]===216&&view[2]===255
+ const ok={jpg,jpeg:jpg,png:at(0,'\x89PNG\r\n\x1a\n')&&at(12,'IHDR'),webp:at(0,'RIFF')&&at(8,'WEBP'),mp3:at(0,'ID3')||(view[0]===255&&(view[1]&224)===224),wav:at(0,'RIFF')&&at(8,'WAVE'),mp4:at(4,'ftyp')}
+ if(!ok[format])throw Error(title[i]+'的内容和格式不符，请重新选择。')
+ if(i<4)await $('thumb'+i).decode()
+ const type={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4'}[format]
+ return await new Promise((resolve,reject)=>{
+    const r=new FileReader()
+    r.onload=()=>resolve('data:'+type+';base64,'+String(r.result).split(',')[1])
+    r.onerror=r.onabort=()=>reject(Error(title[i]+'读取失败。'))
+    r.readAsDataURL(file)
+ })
+}
+let busy=false
+async function make(preview){
+ if(busy)return
+ for(const k of fields){
+    const v=$(k).value.trim()
+    if(!v||v.length>template.limits[k]||k==='year'&&!/^[0-9]{4}$/.test(v)){
+      $(k).focus();status(k==='year'?'请填写四位年份。':'请填写完整的称呼与祝福。',true);return
+    }
+ }
+ let tab
+ if(preview){
+   tab=window.open('about:blank','_blank')
+   if(!tab){status('预览窗口被阻止，请允许弹窗或直接保存贺卡后打开。',true);return}
+   tab.opener=null
+ }
+ busy=true
+ const current=media.map(k=>$(k).files[0])
+ for(const el of form.elements)el.disabled=true
+ try{
+   status('正在本机打包贺卡…')
+   const out=JSON.parse(JSON.stringify(initial))
+   for(const k of ['recipient','year','greeting'])out[k]=$(k).value.trim()
+   out.note=[$('note1').value.trim(),$('note2').value.trim()]
+   for(let i=0;i<current.length;i++){
+     if(!current[i])continue
+     const value=await read(current[i],i)
+     if(i<4){out.photos[i].src=value;out.photos[i].alt='第'+(i+1)+'张照片'}
+     else out[media[i]]=value
+   }
+   const json=JSON.stringify(out).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
+   const url=URL.createObjectURL(new Blob([template.head,json,template.tail],{type:'text/html;charset=utf-8'}))
+   if(preview){
+     tab.location.replace(url);status('预览已打开。关闭预览后可继续编辑。')
+   }else{
+     const a=document.createElement('a')
+     a.href=url;a.download='christmas-card.html';document.body.append(a);a.click();a.remove()
+     status('已请求保存 christmas-card.html。请在下载目录打开并核对内容，确认无误再分享。')
+   }
+   setTimeout(()=>URL.revokeObjectURL(url),120000)
+ }catch(e){if(tab)tab.close();status(e.message||'读取失败，请尝试更小的文件。',true)}
+ finally{for(const el of form.elements)el.disabled=false;busy=false}
+}
+form.addEventListener('submit',e=>{e.preventDefault();make(false)})
+$('try').addEventListener('click',()=>make(true))
+</script>
+</body>
+</html>
+

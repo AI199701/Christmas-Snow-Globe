@@ -1,0 +1,4 @@
+interface:
+  display_name: "圣诞水晶球"
+  short_description: "在本地用四张图片制作单张贺卡，或按名单批量生成独立的离线网页"
+  default_prompt: "使用 $christmas-snow-globe 在本地生成可离线打开的互动圣诞贺卡。"
