@@ -2,19 +2,25 @@
 
 **原创部分仅限非商业使用。** 付费代作、销售、集成到收费产品、商业推广等用途，须事先获得权利人单独明确的书面许可。[非商业许可](LICENSE) · [申请商用授权](https://github.com/AI199701/Christmas-Snow-Globe/issues/new)（公开讨论只写用途概况，请勿留下个人资料或联系方式）
 
-**[下载示例贺卡](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/preview.html)　·　[下载离线填写工具](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/maker.html)　·　[查看 v1.0.0 全部附件](https://github.com/AI199701/Christmas-Snow-Globe/releases/tag/v1.0.0)**
+**[下载示例贺卡](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/preview.html)　·　[下载离线填写工具](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/maker.html)　·　[查看 v1.1.0 全部附件](https://github.com/AI199701/Christmas-Snow-Globe/releases/tag/v1.1.0)**
 
 把四张图片挂上圣诞树，配上自己的祝福和音乐，保存成一份可断网打开的 HTML。制作和查看都可以在本机完成，无需注册或架设网站。
 
 | 想做什么 | 点击下载 | 怎么开始 |
 |---|---|---|
-| 先看效果 | [示例 · preview.html](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/preview.html) | 保存到本机，在浏览器中打开，点「打开你的圣诞树」 |
-| 自己换图，不写代码 | [填写工具 · maker.html](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/maker.html) | 填文字、选图，再点「保存独立贺卡」 |
-| 一次下载所有内容 | [即用完整版 ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/christmas-template-v1.0.0.zip) | 解压后打开根目录的 `preview.html` 或 `maker.html`，源码在 `skills/` 内 |
-| 只取可编辑源码 | [纯源码 ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/christmas-source-v1.0.0.zip) | 解压后按下方命令生成贺卡和填写工具 |
-| 让本机 Agent 做一张或一批 | [独立 Skill ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/christmas-snow-globe-skill-v1.0.0.zip) | 只解压一层，安装完整的 `christmas-snow-globe` 文件夹，见[安装指南](skills/christmas-snow-globe/references/guide.md) |
+| 先看效果 | [示例 · preview.html](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/preview.html) | 保存到本机，在浏览器中打开，点「打开你的圣诞树」 |
+| 自己换图，不写代码 | [填写工具 · maker.html](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/maker.html) | 填文字、选图，再点「保存独立贺卡」 |
+| 一次下载所有内容 | [即用完整版 ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/christmas-template-v1.1.0.zip) | 解压后打开根目录的 `preview.html` 或 `maker.html`，源码在 `skills/` 内 |
+| 只取可编辑源码 | [纯源码 ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/christmas-source-v1.1.0.zip) | 解压后按下方命令生成贺卡和填写工具 |
+| 让本机 Agent 做一张或一批 | [独立 Skill ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/christmas-snow-globe-skill-v1.1.0.zip) | 只解压一层，安装完整的 `christmas-snow-globe` 文件夹，见[安装指南](skills/christmas-snow-globe/references/guide.md) |
 
-[校验清单](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/SHA256SUMS.txt) 对应上表五份文件。请先把 HTML 保存到本机，ZIP 需先解压。完整包与纯源码包均解压为 `christmas-template`，任选其一即可。若两个包都要试用，请分别解压到不同的空目录。
+[校验清单](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/SHA256SUMS.txt) 对应上表五份文件。请先把 HTML 保存到本机，ZIP 需先解压。完整包与纯源码包均解压为 `christmas-template`，任选其一即可。若两个包都要试用，请分别解压到不同的空目录。
+
+## v1.1.0 · 星光相框与开场兼容
+
+四张插画翻开后，整框绕中心轻倾，边缘泛光、玻璃反光与远处星点分层变化。照片始终贴合相框，保持原始比例。开场默认用本地绘制的星光树。选了短片时，等播放器送出画面后再显示视频。遇到拒播、迟迟不出画面或卡住，会继续展示星光树。无需摄像头。
+
+本次更新同时用于示例、离线填写工具、单张及批量制作。已有配置和名单可直接沿用。[下载上一版 v1.0.0](https://github.com/AI199701/Christmas-Snow-Globe/releases/tag/v1.0.0)
 
 ## 不写代码，做一张自己的卡
 
@@ -26,7 +32,7 @@
 
 ## 方式一 · 复制给能在本机工作的 AI
 
-先下载并解压[完整模板](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/christmas-template-v1.0.0.zip)，让助手在解压目录内工作。复制下方整段，再替换其中的示例文字。私人素材只让在本机运行的脚本读取。远程助手只需给出操作方法。[提示词文本](skills/christmas-snow-globe/examples/prompt.txt)
+先下载并解压[完整模板](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/christmas-template-v1.1.0.zip)，让助手在解压目录内工作。复制下方整段，再替换其中的示例文字。私人素材只让在本机运行的脚本读取。远程助手只需给出操作方法。[提示词文本](skills/christmas-snow-globe/examples/prompt.txt)
 
 ```text
 请使用已解压的 Christmas-Snow-Globe 通用模板，在本地帮我生成一份非商业、可离线打开的互动圣诞贺卡。先读取项目的 README.md 和 skills/christmas-snow-globe/SKILL.md，再使用自带的 Python 生成脚本，不安装在线服务。
@@ -104,7 +110,7 @@ python3 skills/christmas-snow-globe/scripts/generate.py --config "../我的冬�
 
 ## 使用 Skill · 一张或一批
 
-使用[独立 Skill ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/christmas-snow-globe-skill-v1.0.0.zip)，或直接从源码中取出 `skills/christmas-snow-globe`。若使用 ZIP，请先解压，将含 `SKILL.md` 的整个 `christmas-snow-globe` 文件夹放入下表的一个目录，再刷新或重开会话。**无需父仓库，也无需把名单放入 Skill。** 运行依赖为本机 Python 3.10+ 和客户端执行本地脚本的能力。其他客户端请核对各自支持情况。[安装指南](skills/christmas-snow-globe/references/guide.md) · [Skill 指令](skills/christmas-snow-globe/SKILL.md) · [调用例子](skills/christmas-snow-globe/examples/agent.txt)
+使用[独立 Skill ZIP](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/christmas-snow-globe-skill-v1.1.0.zip)，或直接从源码中取出 `skills/christmas-snow-globe`。若使用 ZIP，请先解压，将含 `SKILL.md` 的整个 `christmas-snow-globe` 文件夹放入下表的一个目录，再刷新或重开会话。**无需父仓库，也无需把名单放入 Skill。** 运行依赖为本机 Python 3.10+ 和客户端执行本地脚本的能力。其他客户端请核对各自支持情况。[安装指南](skills/christmas-snow-globe/references/guide.md) · [Skill 指令](skills/christmas-snow-globe/SKILL.md) · [调用例子](skills/christmas-snow-globe/examples/agent.txt)
 
 | 工具 | 个人目录 | 项目目录 | 调用 |
 |---|---|---|---|
@@ -150,12 +156,15 @@ python3 skills/christmas-snow-globe/scripts/generate.py --batch skills/christmas
 | 水晶球 | 按住拖动看侧面和背面，滚轮缩放。聚焦球体后用方向键和 `+`、`-`，空格或 Home 回正 | 在球上单指转动，双指缩放，在球外滑动页面 |
 | 控制 | 点击「自动旋转」「前视图」「让雪飘落」 | 轻点对应按钮 |
 | 相册 | 点击挂件或信上的小图，左右方向键或箭头换图，Esc 关闭 | 轻点小图，左右滑动换图，点关闭按钮收起 |
+| 星光相框 | 移动鼠标调节角度，左上角可关闭或重新开启 | 在图上轻移手指，或点左上角「倾斜感应」并持稳片刻，再轻倾手机 |
+
+方向感应由你主动开启，只在本机控制相框。关闭相册或切到后台会停止监听。手机浏览器或文件预览器可能不提供感应权限，仍可触摸查看。系统开启减少动态效果时，相框保持静止。
 
 - **手机只显示代码或空白**　先下载，再用能执行本地 HTML 的浏览器打开。应用内预览或某些手机的文件预览可能限制脚本。建议先用通用示例检查。若 WebGL 2 不可用，仍可从四张小图看相册。
 - **没听到声音**　先点开信，再检查页面音乐按钮和设备静音状态。如有需要，用浏览器能解码的 MP3 或 WAV。
 - **保存后照片没有变化**　检查文件后缀和相对路径，并查看终端输出的新文件名。工具不会覆盖旧卡。填写工具选择「恢复示例」可清空本次输入。
 - **想改网页源码**　编辑 [页面与三维场景](skills/christmas-snow-globe/assets)、[生成脚本](skills/christmas-snow-globe/scripts/generate.py) 或 [填写页](skills/christmas-snow-globe/assets/maker.html)，重跑默认命令生成独立网页，加 `--maker` 生成新的 `cards/maker.html`。勿直接双击带构建占位符的源文件。
-- **核验下载**　下载 [SHA256SUMS.txt](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.0.0/SHA256SUMS.txt)，将其中的哈希与本机计算结果比对。Windows 用 `Get-FileHash -Algorithm SHA256 -LiteralPath ./preview.html`，macOS 用 `shasum -a 256 preview.html`，Linux 用 `sha256sum preview.html`。解压后先断网检查开信、音乐、重播、旋转、缩放、复位、飘雪和四图翻牌。批量时核对每份的称呼和素材。手机模拟不能代替实体设备。
+- **核验下载**　下载 [SHA256SUMS.txt](https://github.com/AI199701/Christmas-Snow-Globe/releases/download/v1.1.0/SHA256SUMS.txt)，将其中的哈希与本机计算结果比对。Windows 用 `Get-FileHash -Algorithm SHA256 -LiteralPath ./preview.html`，macOS 用 `shasum -a 256 preview.html`，Linux 用 `sha256sum preview.html`。解压后先断网检查开信、音乐、重播、旋转、缩放、复位、飘雪和四图翻牌。批量时核对每份的称呼和素材。手机模拟不能代替实体设备。
 
 **从纯源码生成填写工具**　与默认命令使用同一目录，首次生成后打开 `cards/maker.html`。
 

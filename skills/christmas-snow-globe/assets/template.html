@@ -79,7 +79,7 @@
     </div>
   </section>
   <div id="cinema" aria-hidden="true" hidden>
-    <div id="film"><canvas id="spiral" width="650" height="910"></canvas><video muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture></video></div>
+    <div id="film"><canvas id="spiral" width="650" height="910"></canvas><video muted playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video></div>
   </div>
   <div class="transport" role="group" aria-label="开卡动画" hidden>
     <button class="quiet" id="pause"><svg class="i" aria-hidden="true"><use href="#a-pause"/></svg><span>暂停</span></button>
@@ -132,6 +132,8 @@
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <dialog id="album" aria-label="照片查看器" aria-describedby="photo-title">
   <div class="viewer">
+    <button id="tilt" aria-pressed="false" type="button">倾斜感应</button>
+    <div id="tilt-note" role="status" hidden></div>
     <button class="round" id="close" aria-label="关闭照片"><svg class="i" aria-hidden="true"><use href="#a-close"/></svg></button>
     <div class="frame-zone">
       <div class="light-well"></div><div class="mount"></div>

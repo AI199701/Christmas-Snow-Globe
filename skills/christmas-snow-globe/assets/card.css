@@ -103,7 +103,7 @@ h1{
 #film{height:min(91svh,126vw);top:3.35%;aspect-ratio:5/7;opacity:0;mask-image:radial-gradient(ellipse closest-side,black 81%,transparent 100%);position:relative}
 #film video{height:100%;width:100%;object-fit:contain;filter:none}
 #spiral{display:none;position:absolute;inset:0;width:100%;height:100%}
-#film.no-film video{display:none}
+#film.no-film video{opacity:0;pointer-events:none}
 #film.no-film #spiral{display:block}
 .transport{bottom:max(5svh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
 .transport .quiet{height:44px}

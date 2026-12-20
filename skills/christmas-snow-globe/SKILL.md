@@ -3,7 +3,7 @@ name: christmas-snow-globe
 description: 在本地制作带可旋转三维水晶球、照片挂件和音乐的中文互动圣诞贺卡。当用户需要一张独立离线 HTML、替换四张照片、按 CSV 或 JSON 名单批量生成不同收件人的贺卡，或需要离线填写工具时使用。不要用于群发消息、上线网站或普通图片修图。
 license: 原创部分仅限非商业使用。商用须事先获得权利人单独明确的书面许可。详见 LICENSE。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # 圣诞水晶球

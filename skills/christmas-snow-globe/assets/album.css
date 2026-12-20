@@ -59,3 +59,48 @@
 @media(prefers-reduced-motion:reduce){
   *,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* 穿过玻璃的窄光带与后方星点分层绘制，装裱始终共用一个转轴。 */
+#tilt{
+  position:absolute;z-index:6;top:max(var(--edge),env(safe-area-inset-top));left:max(var(--edge),env(safe-area-inset-left));
+  min-height:44px;gap:6px;padding:0 16px;border-radius:24px;background:#08271fe8;border:1px solid #cda86e87;
+  color:#ffe6b7;font-size:14px;letter-spacing:.06em
+}
+#tilt[aria-pressed=true]{background:#1a4635;border-color:#f6d185}
+#tilt-note{
+  position:absolute;z-index:7;top:max(73px,calc(env(safe-area-inset-top) + 55px));max-width:82%;
+  font-size:14px;padding:8px 15px;background:#08251ef5;border:1px solid #bf985c80;
+  border-radius:18px;pointer-events:none
+}
+.mount{perspective:2700px}
+.flip-card.still{transform:rotateY(var(--turn,0deg)) rotateX(var(--pitch,0deg))}
+.still .photo-front{
+  box-shadow:var(--haze-x,0px) calc(17px + var(--haze-y,0px)) 52px #0009,0 0 28px #efc06132,
+  inset 0 0 0 1px #fff7dc,0 2px #c89a4f,0 4px #876032,0 5px #e9c78b;
+  background:linear-gradient(127deg,#9e6d30,#ffd898 18%,#fffbee var(--shine,48%),#d6a456 80%,#ffefbc)
+}
+.still .photo-front::after{
+  background:linear-gradient(117deg,transparent calc(var(--shine,48%) - 24%),#fff5cf09 calc(var(--shine,48%) - 9%),
+    #fff9e715 var(--shine,48%),transparent calc(var(--shine,48%) + 8%));
+  box-shadow:inset 0 0 0 1px #956525bc,inset 0 0 10px #f8e8bf6b
+}
+.viewer::before,.viewer::after{
+  content:'';position:absolute;inset:-32px;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(ellipse at center,#ffedb7 0 .9px,#f3bb5b44 1.4px,transparent 4px),
+    radial-gradient(ellipse at center,#ffe6a799 0 .8px,transparent 1.9px);
+  background-size:173px 149px,113px 127px;background-position:28px 12px,11px -6px;
+  opacity:.55;transform:translate(var(--haze-x,0px),var(--haze-y,0px))
+}
+.viewer::after{
+  opacity:.49;filter:blur(1px);background-size:310px 197px,272px 313px;
+  background-position:64px -56px,113px 42px;
+  transform:translate(calc(var(--haze-x,0px) * 1.8),calc(var(--haze-y,0px) * 1.8))
+}
+@media (max-height:535px) and (orientation:landscape){
+  #tilt{min-height:40px;width:50px;white-space:normal;padding:4px 7px;font-size:12px;line-height:1.3;border-radius:14px}
+  #prev,#next{top:calc(50% - 21px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .flip-card.still{transform:none}
+  .viewer::before,.viewer::after{transform:none}
+}

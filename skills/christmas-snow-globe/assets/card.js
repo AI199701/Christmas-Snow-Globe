@@ -191,10 +191,29 @@ function animateMail(){
   track('.globe-block',4090,895,[{opacity:0,transform:'translateX(var(--offset)) scale(.91)'},{opacity:1,transform:'none'}])
   track('.letter-wrap',4240,800,[{opacity:0,translate:'10% 5%'},{opacity:1,translate:'0 0'}])
 }
+// 默认先画星光树。可选短片要有实际画面和播放进度才接管显示。
+let lastClipTime=0,lastProgress=0,clipFailed=false,clipRun=0
 function tryMovie(){
-  if(!CARD.opening||movie.error){film.classList.add('no-film');return}
+  if(!CARD.opening||movie.error||clipFailed)return
+  const id=++clipRun
   movie.muted=true;movie.defaultMuted=true
-  movie.play().catch(err=>{if(phase==='opening'&&!paused&&err.name!=='AbortError')film.classList.add('no-film')})
+  const fallback=()=>{
+    if(id!==clipRun||phase!=='opening'||paused)return
+    clipFailed=true;movie.pause();film.classList.add('no-film')
+  }
+  try{Promise.resolve(movie.play()).catch(fallback)}catch{fallback()}
+}
+function drawOpening(){
+  const elapsed=pos-1260
+  if(!clipFailed&&CARD.opening){
+    if(movie.error||movie.ended)clipFailed=true
+    else if(movie.readyState>=2 && movie.videoWidth>0 && movie.currentTime>lastClipTime+.002){
+      lastClipTime=movie.currentTime;lastProgress=elapsed
+      film.classList.remove('no-film')
+    }else if(elapsed-lastProgress>650)clipFailed=true
+    if(clipFailed){++clipRun;movie.pause();film.classList.add('no-film')}
+  }
+  if(film.classList.contains('no-film'))drawSpiral(elapsed)
 }
 function playFrame(now){
   if(phase!=='opening'||paused)return
@@ -203,7 +222,7 @@ function playFrame(now){
   for(const track of tracks)track.currentTime=pos
   $('.flap').style.zIndex=pos>487?'0':'3'
   if(!filmStarted&&pos>=1260){filmStarted=true;tryMovie()}
-  if(filmStarted&&film.classList.contains("no-film"))drawSpiral(pos-1260)
+  if(filmStarted)drawOpening()
   if(pos>=4050&&inside.style.visibility!=='visible'){
     inside.style.visibility='visible';inside.style.opacity='1'
     globe?.start()
@@ -216,12 +235,12 @@ function setPause(state){
   pause.querySelector('span').textContent=state?'继续':'暂停'
   pause.querySelector('use').setAttribute('href',state?'#a-play':'#a-pause')
   cancelAnimationFrame(raf)
-  if(state)movie.pause()
+  if(state){++clipRun;movie.pause()}
   else{if(filmStarted)tryMovie();raf=requestAnimationFrame(playFrame)}
 }
 function finish(){
   if(phase==='main')return
-  cancelAnimationFrame(raf);movie.pause()
+  cancelAnimationFrame(raf);++clipRun;movie.pause()
   phase=root.dataset.phase='main'
   controls.hidden=cinema.hidden=true;replay.hidden=false
   inside.inert=false;inside.setAttribute('aria-hidden','false')
@@ -248,7 +267,8 @@ function openCard(){
   if(motion.matches&&!restart){finish();return}
   cover.setAttribute('aria-hidden','true')
   cinema.hidden=false;controls.hidden=false
-  film.classList.toggle('no-film',!CARD.opening)
+  ++clipRun;lastClipTime=lastProgress=0;clipFailed=false
+  film.classList.add('no-film')
   pause.querySelector('span').textContent='暂停'
   pause.querySelector('use').setAttribute('href','#a-pause')
   if(movie.readyState>=1)movie.currentTime=0
